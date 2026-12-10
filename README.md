@@ -25,8 +25,9 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 |---|---|---|
 | React Native | New Architecture (TurboModule; the default since 0.76) | New Architecture (TurboModule; the default since 0.76) |
 | Native SDK | `Checkout-IOS` 1.0.7 (CocoaPods) or 1.0.8 (Swift Package Manager) | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
-| Minimum OS | React Native's minimum (`min_ios_version_supported`) | API 24 (Android 7.0) |
+| Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.76 and later already use 15.1 | API 24 (Android 7.0) |
 | Xcode | Latest stable; 16.3+ when using [Swift Package Manager](#ios-swift-package-manager) | |
+| Tested with | React Native 0.87.1 (example app) with CocoaPods and with `CHECKOUT_IOS_SPM=1`, Xcode 27.1, iOS 27.0 simulator | |
 
 ## How it works
 
