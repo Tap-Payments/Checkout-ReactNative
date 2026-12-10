@@ -107,6 +107,9 @@ The wrapper's podspec then uses React Native's `spm_dependency` to add the `Chec
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
 - Requires Xcode 16.3 or later (the package uses `swift-tools-version` 6.1).
 
+> [!IMPORTANT]
+> If the app also uses `card-react-native`, take both native SDKs the same way. Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`). With one SDK from CocoaPods and the other from SPM, the app gets each of those libraries twice. Set both `CHECKOUT_IOS_SPM` and `CARD_IOS_SPM`, or neither. With Expo, give both plugins `"ios": { "spm": true }`, or neither. `card-react-native` can't use SPM on React Native 0.87 and 0.88, so on those versions keep both on CocoaPods.
+
 ### Android
 
 The native SDK is published on [JitPack](https://jitpack.io/#Tap-Payments/Checkout-Android). Add the repository to your app's repositories, in `android/settings.gradle` (`dependencyResolutionManagement`) or `android/build.gradle` (`allprojects`):
