@@ -24,7 +24,7 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 | | iOS | Android |
 |---|---|---|
 | React Native | New Architecture (TurboModule; the default since 0.76) | New Architecture (TurboModule; the default since 0.76) |
-| Native SDK | `Checkout-IOS` 1.0.7 (CocoaPods) or 1.0.8 (Swift Package Manager) | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
+| Native SDK | `Checkout-IOS` 1.0.8 (CocoaPods with [Tap's spec repo](#ios-cocoapods-default), or Swift Package Manager); 1.0.7 with CocoaPods trunk only | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
 | Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.76 and later already use 15.1 | API 24 (Android 7.0) |
 | Xcode | Latest stable; 16.3+ when using [Swift Package Manager](#ios-swift-package-manager) | |
 | Tested with | React Native 0.87.1 (example app) with CocoaPods and with `CHECKOUT_IOS_SPM=1`, Xcode 27.1, iOS 27.0 simulator | |
@@ -57,11 +57,18 @@ The module is autolinked on both platforms.
 
 ### iOS: CocoaPods (default)
 
-```sh
-cd ios && pod install
+CocoaPods trunk became read-only in December 2026, so new Checkout-IOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). Add it at the top of `ios/Podfile` together with trunk (naming any source turns off the default one). With Expo, the [config plugin](#expo) does this for you.
+
+```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
 ```
 
-The pod depends on `Checkout-IOS` 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026. Open the generated `.xcworkspace`, not the `.xcodeproj`.
+```sh
+cd ios && pod install --repo-update
+```
+
+With these lines the pod takes `Checkout-IOS` 1.0.8. Without them it takes 1.0.7, the last version on trunk. Open the generated `.xcworkspace`, not the `.xcodeproj`.
 
 > [!TIP]
 > Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, raise them in the `post_install` hook of your Podfile:
@@ -133,10 +140,11 @@ npx expo install checkout-react-native
 }
 ```
 
-The plugin adds the JitPack repository on Android and, with `cameraPermission`, the iOS camera usage description. Options:
+The plugin adds the JitPack repository on Android, Tap's CocoaPods spec repo to the iOS Podfile (see [iOS: CocoaPods](#ios-cocoapods-default)) and, with `cameraPermission`, the iOS camera usage description. Options:
 
 | Option | Effect |
 |---|---|
+| `ios.tapSpecsRepo` | `false` leaves the Podfile's sources alone. |
 | `cameraPermission` | Sets `NSCameraUsageDescription` (needed for the card scanner). |
 | `ios.spm` | `true` takes `Checkout-IOS` from Swift Package Manager instead of CocoaPods (see [iOS: Swift Package Manager](#ios-swift-package-manager)). |
 
