@@ -24,7 +24,7 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 | | iOS | Android |
 |---|---|---|
 | React Native | New Architecture (TurboModule; the default since 0.76) | New Architecture (TurboModule; the default since 0.76) |
-| Native SDK | `Checkout-IOS` 1.0.7 | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
+| Native SDK | `Checkout-IOS` 1.0.7 (CocoaPods) or 1.0.8 (Swift Package Manager) | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
 | Minimum OS | React Native's minimum (`min_ios_version_supported`) | API 24 (Android 7.0) |
 | Xcode | Latest stable; 16.3+ when using [Swift Package Manager](#ios-swift-package-manager) | |
 
@@ -60,7 +60,7 @@ The module is autolinked on both platforms.
 cd ios && pod install
 ```
 
-The pod depends on `Checkout-IOS` 1.0.7. Open the generated `.xcworkspace`, not the `.xcodeproj`.
+The pod depends on `Checkout-IOS` 1.0.7, the last version on CocoaPods trunk, which became read-only in December 2026. Open the generated `.xcworkspace`, not the `.xcodeproj`.
 
 > [!TIP]
 > Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, raise them in the `post_install` hook of your Podfile:
@@ -88,7 +88,7 @@ To take `Checkout-IOS` from its Swift package instead of the pod, set `CHECKOUT_
 cd ios && CHECKOUT_IOS_SPM=1 pod install
 ```
 
-The wrapper's podspec then uses React Native's `spm_dependency` to add the `Checkout-IOS` product of `https://github.com/Tap-Payments/Checkout-IOS.git` (exact version 1.0.7) to the Pods project. React Native itself still comes from CocoaPods.
+The wrapper's podspec then uses React Native's `spm_dependency` to add the `Checkout-IOS` product of `https://github.com/Tap-Payments/Checkout-IOS.git` (exact version 1.0.8) to the Pods project. React Native itself still comes from CocoaPods.
 
 - The variable is read on every `pod install`. To avoid forgetting it, set it at the top of your Podfile:
 
