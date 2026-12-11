@@ -24,7 +24,7 @@ The screens live in [`src`](src) and are built six ways. Both apps are Yarn work
 ## Requirements
 
 - Node **22.11 or newer** and Yarn 3 (bundled in `.yarn/releases`, no global install needed)
-- **iOS:** Xcode 16.3+ (the Checkout-IOS Swift package needs swift-tools 6.1), an iOS simulator, and CocoaPods
+- **iOS:** a recent Xcode (tested with 27.1), an iOS simulator, and CocoaPods
 - **Android:** JDK 17+, the Android SDK with an emulator, `ANDROID_HOME` set (or `android/local.properties` with `sdk.dir`)
 
 ## Running
