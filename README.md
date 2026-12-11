@@ -24,9 +24,9 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 | | iOS | Android |
 |---|---|---|
 | React Native | New Architecture (TurboModule; the default since 0.76) | New Architecture (TurboModule; the default since 0.76) |
-| Native SDK | `Checkout-IOS` 1.0.8 (CocoaPods with [Tap's spec repo](#ios-cocoapods-default), or Swift Package Manager); 1.0.7 with CocoaPods trunk only | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
+| Native SDK | `Checkout-IOS` 1.0.10 (CocoaPods with [Tap's spec repo](#ios-cocoapods-default), or Swift Package Manager); 1.0.7 with CocoaPods trunk only | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
 | Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.76 and later already use 15.1 | API 24 (Android 7.0) |
-| Xcode | Latest stable; 16.3+ when using [Swift Package Manager](#ios-swift-package-manager) | |
+| Xcode | 15 or later for Checkout-IOS, with CocoaPods or [Swift Package Manager](#ios-swift-package-manager); your React Native version may need a newer one | |
 | Tested with | React Native 0.87.1 (example app) with CocoaPods and with `CHECKOUT_IOS_SPM=1`, Xcode 27.1, iOS 27.0 simulator | |
 
 ## How it works
@@ -68,7 +68,7 @@ source 'https://cdn.cocoapods.org/'
 cd ios && pod install --repo-update
 ```
 
-With these lines the pod takes `Checkout-IOS` 1.0.8. Without them it takes 1.0.7, the last version on trunk. Open the generated `.xcworkspace`, not the `.xcodeproj`.
+With these lines the pod takes `Checkout-IOS` 1.0.10. Without them it takes 1.0.7, the last version on trunk. Open the generated `.xcworkspace`, not the `.xcodeproj`.
 
 > [!TIP]
 > Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, raise them in the `post_install` hook of your Podfile:
@@ -96,7 +96,7 @@ To take `Checkout-IOS` from its Swift package instead of the pod, set `CHECKOUT_
 cd ios && CHECKOUT_IOS_SPM=1 pod install
 ```
 
-The wrapper's podspec then uses React Native's `spm_dependency` to add the `Checkout-IOS` product of `https://github.com/Tap-Payments/Checkout-IOS.git` (exact version 1.0.8) to the Pods project. React Native itself still comes from CocoaPods.
+The wrapper's podspec then uses React Native's `spm_dependency` to add the `Checkout-IOS` product of `https://github.com/Tap-Payments/Checkout-IOS.git` (exact version 1.0.10) to the Pods project. React Native itself still comes from CocoaPods.
 
 - The variable is read on every `pod install`. To avoid forgetting it, set it at the top of your Podfile:
 
@@ -105,7 +105,7 @@ The wrapper's podspec then uses React Native's `spm_dependency` to add the `Chec
   ```
 
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
-- Requires Xcode 16.3 or later (the package uses `swift-tools-version` 6.1).
+- Requires Xcode 15 or later (the package uses `swift-tools-version` 5.9).
 
 > [!IMPORTANT]
 > If the app also uses `card-react-native`, keep both on CocoaPods (the default, with Tap's spec repo). Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`):
@@ -434,7 +434,7 @@ runs the library's Jest tests and the example app's. The UI tests against the Ta
 | Problem | Fix |
 |---|---|
 | iOS build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error | Add the `post_install` hook from [Installation](#ios-cocoapods-default). |
-| SPM: Xcode can't resolve `Checkout-IOS` or the package fails to build | Use Xcode 16.3 or later, and run `pod install` again with `CHECKOUT_IOS_SPM=1` set. |
+| SPM: Xcode can't resolve `Checkout-IOS` or the package fails to build | Use Xcode 15 or later, and run `pod install` again with `CHECKOUT_IOS_SPM=1` set. |
 | `Checkout-IOS` still comes from CocoaPods (or SPM) after switching | `CHECKOUT_IOS_SPM` is read on every `pod install`; set it in the Podfile and run `pod install` again. |
 | Android: `Could not find com.github.Tap-Payments:Checkout-Android` | Add `maven { url 'https://jitpack.io' }` to your repositories and make sure JitPack is reachable from your network. |
 | Android manifest merge fails on `android:usesCleartextTraffic` | Add `tools:replace="android:usesCleartextTraffic"` on `<application>`. |
