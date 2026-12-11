@@ -23,9 +23,9 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 
 | | iOS | Android |
 |---|---|---|
-| React Native | New Architecture (TurboModule; the default since 0.76) | New Architecture (TurboModule; the default since 0.76) |
+| React Native | 0.80 or later, New Architecture (TurboModule). The module's `onChargeCreated` event uses `CodegenTypes.EventEmitter`, which React Native's code generator accepts from 0.80 | 0.80 or later, New Architecture |
 | Native SDK | `Checkout-IOS` 1.0.10 (CocoaPods with [Tap's spec repo](#ios-cocoapods-default), or Swift Package Manager); 1.0.7 with CocoaPods trunk only | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
-| Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.76 and later already use 15.1 | API 24 (Android 7.0) |
+| Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.80 and later already use 15.1 | API 24 (Android 7.0) |
 | Xcode | 15 or later for Checkout-IOS, with CocoaPods or [Swift Package Manager](#ios-swift-package-manager); your React Native version may need a newer one | |
 | Tested with | React Native 0.87.1 (example app) with CocoaPods and with `CHECKOUT_IOS_SPM=1`, Xcode 27.1, iOS 27.0 simulator | |
 
@@ -108,12 +108,11 @@ The wrapper's podspec then uses React Native's `spm_dependency` to add the `Chec
 - Requires Xcode 15 or later (the package uses `swift-tools-version` 5.9).
 
 > [!IMPORTANT]
-> If the app also uses `card-react-native`, keep both on CocoaPods (the default, with Tap's spec repo). Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`):
+> Use one route for all of Tap's React Native packages in the app. `card-react-native`, `checkout-react-native` and `@tap-payments/apple-pay-rn` share iOS libraries: all three use `TapCardVlidatorKit-iOS`, and Card-iOS and Checkout-IOS also share `TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`.
 >
-> - With both SDKs from SPM (`CHECKOUT_IOS_SPM=1 CARD_IOS_SPM=1`), the build fails on React Native 0.89: React Native 0.87 and later build every pod that uses `spm_dependency` into one folder, where the two pods' module maps clash ("Umbrella for module … already covers this directory"). React Native 0.75 to 0.86 are untested.
-> - With one SDK from CocoaPods and the other from SPM, the app gets each shared library twice.
->
-> Use `CHECKOUT_IOS_SPM` (or `"ios": { "spm": true }` with Expo) only in apps without `card-react-native`.
+> - **All on CocoaPods** (the default): nothing to set.
+> - **All on Swift Package Manager:** set `CARD_IOS_SPM`, `CHECKOUT_IOS_SPM` and `APPLE_PAY_IOS_SPM` for the packages the app uses (Expo: `"ios": { "spm": true }` on each plugin). Each package ships `ios/tap_spm.rb`, which then links the shared Swift packages once, from one of the pods, after your Podfile's `post_install`. Works with static libraries (React Native's default) and `USE_FRAMEWORKS=static`, not with `USE_FRAMEWORKS=dynamic`.
+> - **A mix** puts the shared libraries in the app twice; `pod install` warns with a `[Tap]` line.
 
 ### Android
 
