@@ -24,15 +24,18 @@ Pod::Spec.new do |s|
 
   # Checkout-IOS comes from CocoaPods by default. Run `CHECKOUT_IOS_SPM=1 pod install` to take it
   # from its Swift package instead (React Native's spm_dependency adds it to the Pods project).
-  checkout_ios_version = '1.0.7'
+  # CocoaPods trunk became read-only in December 2026, so 1.0.7 is the last Checkout-IOS pod; the
+  # Swift package gets the newer version.
+  checkout_ios_pod_version = '1.0.7'
+  checkout_ios_spm_version = '1.0.8'
   if ENV['CHECKOUT_IOS_SPM'] == '1'
     spm_dependency(s,
       url: 'https://github.com/Tap-Payments/Checkout-IOS.git',
-      requirement: { kind: 'exactVersion', version: checkout_ios_version },
+      requirement: { kind: 'exactVersion', version: checkout_ios_spm_version },
       products: ['Checkout-IOS']
     )
   else
-    s.dependency 'Checkout-IOS', checkout_ios_version
+    s.dependency 'Checkout-IOS', checkout_ios_pod_version
   end
 
   install_modules_dependencies(s)
