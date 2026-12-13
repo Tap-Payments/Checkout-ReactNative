@@ -11,6 +11,7 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 - [Installation](#installation)
   - [Using more than one Tap package](MULTIPLE_TAP_SDKS.md)
   - [Xcode 27 with React Native before 0.84](#xcode-27-with-react-native-before-084)
+  - [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md)
 - [Platform setup](#platform-setup)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -72,22 +73,7 @@ cd ios && pod install --repo-update
 With these lines the pod takes `Checkout-IOS` 1.0.10. Without them it takes 1.0.7, the last version on trunk. Open the generated `.xcworkspace`, not the `.xcodeproj`.
 
 > [!TIP]
-> Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, raise them in the `post_install` hook of your Podfile:
->
-> ```ruby
-> post_install do |installer|
->   react_native_post_install(installer, config[:reactNativePath])
->
->   installer.pods_project.targets.each do |target|
->     target.build_configurations.each do |config|
->       current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
->       if current && Gem::Version.new(current) < Gem::Version.new(min_ios_version_supported)
->         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
->       end
->     end
->   end
-> end
-> ```
+> Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, see [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md).
 
 ### iOS: Swift Package Manager
 
@@ -447,7 +433,7 @@ runs the library's Jest tests and the example app's. The UI tests against the Ta
 
 | Problem | Fix |
 |---|---|
-| iOS build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error | Add the `post_install` hook from [Installation](#ios-cocoapods-default). |
+| iOS build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error | Add the `post_install` hook from [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md). |
 | SPM: Xcode can't resolve `Checkout-IOS` or the package fails to build | Use Xcode 15 or later, and run `pod install` again with `CHECKOUT_IOS_SPM=1` set. |
 | `Checkout-IOS` still comes from CocoaPods (or SPM) after switching | `CHECKOUT_IOS_SPM` is read on every `pod install`; set it in the Podfile and run `pod install` again. |
 | Android: `Could not find com.github.Tap-Payments:Checkout-Android` | Add `maven { url 'https://jitpack.io' }` to your repositories and make sure JitPack is reachable from your network. |
