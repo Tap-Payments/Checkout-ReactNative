@@ -1,4 +1,5 @@
 require "json"
+require_relative "ios/tap_spm"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
@@ -38,6 +39,8 @@ Pod::Spec.new do |s|
   else
     s.dependency 'Checkout-IOS', *checkout_ios_pod_versions
   end
+  # With other Tap packages on Swift Package Manager, links the shared Swift packages once (ios/tap_spm.rb).
+  TapSPM.register(s.name, ENV['CHECKOUT_IOS_SPM'] == '1')
 
   install_modules_dependencies(s)
 end

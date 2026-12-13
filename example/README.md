@@ -9,8 +9,8 @@ The screens live in [`src`](src) and are built six ways. Both apps are Yarn work
 
 | Command (from the repository root) | Project | Integration |
 |---|---|---|
-| `yarn ios:pods` | [`ios`](ios) | React Native CLI, `Checkout-IOS` 1.0.7 through CocoaPods |
-| `yarn ios:spm` | [`ios-spm`](ios-spm) | React Native CLI, `Checkout-IOS` 1.0.7 through Swift Package Manager |
+| `yarn ios:pods` | [`ios`](ios) | React Native CLI, `Checkout-IOS` 1.0.10 through CocoaPods, from Tap's spec repo |
+| `yarn ios:spm` | [`ios-spm`](ios-spm) | React Native CLI, `Checkout-IOS` 1.0.10 through Swift Package Manager |
 | `yarn android` | [`android`](android) | React Native CLI, `Checkout-Android` 1.0.9 from JitPack |
 | `yarn expo:ios:pods` | [`../example-expo`](../example-expo) | Expo development build, `Checkout-IOS` through CocoaPods |
 | `yarn expo:ios:spm` | [`../example-expo`](../example-expo) | Expo development build, `Checkout-IOS` through Swift Package Manager |

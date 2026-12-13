@@ -1,13 +1,13 @@
 PODS:
   - boost (1.84.0):
     - ReactNativeDependencies
-  - Checkout-IOS (1.0.7):
+  - Checkout-IOS (1.0.10):
     - SharedDataModels-iOS
     - TapCardScannerWebWrapper-iOS
     - TapFontKit-iOS
     - TapSwiftEntryKit
-  - CheckoutReactNative (1.0.7):
-    - Checkout-IOS (= 1.0.7)
+  - CheckoutReactNative (1.0.8):
+    - Checkout-IOS (<= 1.0.10, >= 1.0.7)
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1704,11 +1704,11 @@ PODS:
   - SharedDataModels-iOS (0.0.14)
   - SocketRocket (0.7.1):
     - ReactNativeDependencies
-  - TapCardScannerWebWrapper-iOS (0.0.10):
+  - TapCardScannerWebWrapper-iOS (0.0.11):
     - SharedDataModels-iOS (>= 0.0.14)
     - TapCardVlidatorKit-iOS (>= 1.0.26)
-  - TapCardVlidatorKit-iOS (1.0.26)
-  - TapFontKit-iOS (0.0.12)
+  - TapCardVlidatorKit-iOS (1.0.27)
+  - TapFontKit-iOS (0.0.13)
   - TapSwiftEntryKit (2.0.2)
   - Yoga (0.0.0):
     - React-Core-prebuilt
@@ -1804,12 +1804,13 @@ DEPENDENCIES:
   - Yoga (from `build/rncore-facades/Yoga`)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/Tap-Payments/PodSpecs:
     - Checkout-IOS
-    - SharedDataModels-iOS
     - TapCardScannerWebWrapper-iOS
-    - TapCardVlidatorKit-iOS
     - TapFontKit-iOS
+  trunk:
+    - SharedDataModels-iOS
+    - TapCardVlidatorKit-iOS
     - TapSwiftEntryKit
 
 EXTERNAL SOURCES:
@@ -1991,8 +1992,8 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
-  Checkout-IOS: e26e488afcf47bc297846f544794bd67b8554b4c
-  CheckoutReactNative: d9b09a385b8b741fa834f180593b389b651d3587
+  Checkout-IOS: fd5580a63dabff9a6dc3cf0e96f0327af7c7c93e
+  CheckoutReactNative: fde894e48518de2c2528751daff109b92c0e6ce4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   fast_float: 7c925d1cebf8328d4018d061f49377e9f887e3b4
   FBLazyVector: e08a27053b503eeb756ea4bd75d570d2f2522a1b
@@ -2078,12 +2079,12 @@ SPEC CHECKSUMS:
   ReactNativeDependencies: 94c922c39e0e6150ee9ad05e2ca1946e0ef55783
   SharedDataModels-iOS: c01a406594091c60e59e2d6bbe9fd810ab9ec5e9
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
-  TapCardScannerWebWrapper-iOS: 0c41ce74e5b1889056a863b0aa81147abf4abd11
-  TapCardVlidatorKit-iOS: 5d2edb8881c1d8c55f57bd7691e2af7e3cc9d8a2
-  TapFontKit-iOS: c020790e9d7ef7b99fd9c1bd33f8c6fdc75b30c9
+  TapCardScannerWebWrapper-iOS: b9aaab12688390cdf775c37cc877e331f2a75856
+  TapCardVlidatorKit-iOS: 9058b46a7e1a8449178e1d0552b2cd51f199874a
+  TapFontKit-iOS: a11f8bacc9a84a822db8ba528339f5624cd21291
   TapSwiftEntryKit: a3d866e56247953c6080e26f0263db8302d882c0
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: ede2557541e2f54cb820ab3fab606d23eeeb943b
+PODFILE CHECKSUM: a315ef9763bab3078737440d9364a77265c2c42f
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2

@@ -1,7 +1,7 @@
 PODS:
   - boost (1.84.0):
     - ReactNativeDependencies
-  - CheckoutReactNative (1.0.7):
+  - CheckoutReactNative (1.0.8):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1969,7 +1969,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
-  CheckoutReactNative: 3b7399000517718520224f6bb58da034c1ff3a4f
+  CheckoutReactNative: 22f52c4bebae9433a916603d39a94cbe179947e5
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   fast_float: 7c925d1cebf8328d4018d061f49377e9f887e3b4
   FBLazyVector: e08a27053b503eeb756ea4bd75d570d2f2522a1b
@@ -2058,4 +2058,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 198b6142ac0588339cece4ed09255e5999632987
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2
