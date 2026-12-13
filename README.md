@@ -9,6 +9,8 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 - [Requirements](#requirements)
 - [How it works](#how-it-works)
 - [Installation](#installation)
+  - [Using more than one Tap package](#using-more-than-one-tap-package)
+  - [Xcode 27 with React Native before 0.84](#xcode-27-with-react-native-before-084)
 - [Platform setup](#platform-setup)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -27,7 +29,6 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 | Native SDK | `Checkout-IOS` **1.0.10** from checkout-react-native 1.0.9, with CocoaPods from Tap's spec repo (see [iOS: CocoaPods](#ios-cocoapods-default)) or with [Swift Package Manager](#ios-swift-package-manager). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
 | Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.80 and later already use 15.1 | API 24 (Android 7.0) |
 | Xcode | 15 or later for Checkout-IOS, with CocoaPods or [Swift Package Manager](#ios-swift-package-manager); your React Native version may need a newer one | |
-| Tested with | React Native 0.80.3, 0.82.1, 0.84.1, 0.88.2 and 0.89.0 and Expo SDK 54, 57 and 58, with CocoaPods and with `CHECKOUT_IOS_SPM=1`, alone and together with the other Tap packages, on Xcode 27.1; run on the iOS 27.0 and 18.5 simulators. Details: https://claude.ai/artifact/Fr32bT5n1YCAPxnx5rz7sx | |
 
 ## How it works
 
@@ -107,6 +108,8 @@ The wrapper's podspec then uses React Native's `spm_dependency` to add the `Chec
 - Switching between CocoaPods and SPM needs a fresh `pod install`.
 - Requires Xcode 15 or later (the package uses `swift-tools-version` 5.9).
 
+#### Using more than one Tap package
+
 > [!IMPORTANT]
 > Use one route for all of Tap's React Native packages in the app. `card-react-native`, `checkout-react-native` and `@tap-payments/apple-pay-rn` share iOS libraries: all three use `TapCardVlidatorKit-iOS`, and Card-iOS and Checkout-IOS also share `TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`.
 >
@@ -114,8 +117,10 @@ The wrapper's podspec then uses React Native's `spm_dependency` to add the `Chec
 > - **All on Swift Package Manager:** set `CARD_IOS_SPM`, `CHECKOUT_IOS_SPM` and `APPLE_PAY_IOS_SPM` for the packages the app uses (Expo: `"ios": { "spm": true }` on each plugin). Each package ships `ios/tap_spm.rb`, which then links the shared Swift packages once, from one of the pods, after your Podfile's `post_install`. Works with static libraries (React Native's default), `USE_FRAMEWORKS=static` and `USE_FRAMEWORKS=dynamic`; with dynamic frameworks the other Tap pods link the framework that holds the shared packages.
 > - **A mix** puts the shared libraries in the app twice; `pod install` warns with a `[Tap]` line.
 
+#### Xcode 27 with React Native before 0.84
+
 > [!NOTE]
-> **Xcode 27 with React Native before 0.84.** React Native's own `fmt` pod doesn't compile in C++20
+> React Native's own `fmt` pod doesn't compile in C++20
 > with Xcode 27 ("call to consteval function fmt::basic_format_string … is not a constant
 > expression"), with or without Tap's packages (seen on 0.80 and 0.82). Build it as C++17 in
 > your Podfile's `post_install`, after `react_native_post_install(...)`:
