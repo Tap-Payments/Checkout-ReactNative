@@ -5,6 +5,10 @@
  *   "plugins": [["checkout-react-native", { "ios": { "spm": true }, "cameraPermission": "..." }]]
  *
  * - Android: adds the JitPack repository, where Checkout-Android is published.
+ * - iOS: adds Tap's CocoaPods spec repo to the generated Podfile. CocoaPods trunk became read-only
+ *   in December 2026, so newer Checkout-IOS versions are published to
+ *   https://github.com/Tap-Payments/PodSpecs (see README "iOS: CocoaPods (default)").
+ *   `ios.tapSpecsRepo: false` leaves the Podfile's sources alone.
  * - iOS: `ios.spm: true` takes Checkout-IOS from its Swift package instead of CocoaPods
  *   (sets CHECKOUT_IOS_SPM in the Podfile, see README "iOS: Swift Package Manager").
  * - iOS: `cameraPermission` sets NSCameraUsageDescription, needed for the card scanner.
@@ -18,6 +22,9 @@ const { withInfoPlist, withPodfile, withProjectBuildGradle } = require(
 
 const JITPACK = "maven { url 'https://jitpack.io' }";
 const SPM_LINE = "ENV['CHECKOUT_IOS_SPM'] = '1'";
+const TAP_SPECS_REPO = 'https://github.com/Tap-Payments/PodSpecs.git';
+// Naming any source turns off the default one, so CocoaPods trunk is listed too.
+const TRUNK = 'https://cdn.cocoapods.org/';
 
 function withJitPack(config) {
   return withProjectBuildGradle(config, (mod) => {
@@ -33,6 +40,19 @@ function withJitPack(config) {
       /allprojects\s*\{\s*repositories\s*\{/,
       (match) => `${match}\n    ${JITPACK}`
     );
+    return mod;
+  });
+}
+
+function withTapSpecsRepo(config, repo) {
+  return withPodfile(config, (mod) => {
+    const missing = [repo, TRUNK].filter(
+      (url) => !mod.modResults.contents.includes(url)
+    );
+    if (missing.length > 0) {
+      const lines = missing.map((url) => `source '${url}'`).join('\n');
+      mod.modResults.contents = `${lines}\n${mod.modResults.contents}`;
+    }
     return mod;
   });
 }
@@ -56,6 +76,8 @@ function withCameraPermission(config, text) {
 
 module.exports = function withCheckout(config, options = {}) {
   config = withJitPack(config);
+  const repo = options.ios?.tapSpecsRepo ?? TAP_SPECS_REPO;
+  if (repo) config = withTapSpecsRepo(config, repo);
   if (options.ios?.spm) config = withSPM(config);
   if (options.cameraPermission) {
     config = withCameraPermission(config, options.cameraPermission);
