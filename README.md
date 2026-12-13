@@ -24,7 +24,7 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 | | iOS | Android |
 |---|---|---|
 | React Native | 0.80 or later, New Architecture (TurboModule). The module's `onChargeCreated` event uses `CodegenTypes.EventEmitter`, which React Native's code generator accepts from 0.80 | 0.80 or later, New Architecture |
-| Native SDK | `Checkout-IOS` 1.0.10 (CocoaPods with [Tap's spec repo](#ios-cocoapods-default), or Swift Package Manager); 1.0.7 with CocoaPods trunk only | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
+| Native SDK | `Checkout-IOS` **1.0.10** from checkout-react-native 1.0.9, with CocoaPods from Tap's spec repo (see [iOS: CocoaPods](#ios-cocoapods-default)) or with [Swift Package Manager](#ios-swift-package-manager). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
 | Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.80 and later already use 15.1 | API 24 (Android 7.0) |
 | Xcode | 15 or later for Checkout-IOS, with CocoaPods or [Swift Package Manager](#ios-swift-package-manager); your React Native version may need a newer one | |
 | Tested with | React Native 0.80.3, 0.82.1, 0.84.1, 0.88.2 and 0.89.0 and Expo SDK 54, 57 and 58, with CocoaPods and with `CHECKOUT_IOS_SPM=1`, alone and together with the other Tap packages, on Xcode 27.1; run on the iOS 27.0 and 18.5 simulators. Details: https://claude.ai/artifact/Fr32bT5n1YCAPxnx5rz7sx | |
