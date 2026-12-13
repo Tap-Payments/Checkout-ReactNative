@@ -58,14 +58,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Tap-Payments/Checkout-ReactNative/checkout-react-native.git"
+    "url": "git+https://github.com/Tap-Payments/Checkout-ReactNative.git"
   },
   "author": "MahmoudAllam <m.allam@tap.company> (https://github.com/Tap-Payments/Checkout-ReactNative)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Tap-Payments/Checkout-ReactNative/checkout-react-native/issues"
+    "url": "https://github.com/Tap-Payments/Checkout-ReactNative/issues"
   },
-  "homepage": "https://github.com/Tap-Payments/Checkout-ReactNative/checkout-react-native#readme",
+  "homepage": "https://github.com/Tap-Payments/Checkout-ReactNative#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },

@@ -9,6 +9,9 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 - [Requirements](#requirements)
 - [How it works](#how-it-works)
 - [Installation](#installation)
+  - [Using more than one Tap package](MULTIPLE_TAP_SDKS.md)
+  - [Xcode 27 with React Native before 0.84](XCODE_27.md)
+  - [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md)
 - [Platform setup](#platform-setup)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -27,7 +30,6 @@ Tap Payments' React Native checkout SDK. Present a full Tap checkout from your a
 | Native SDK | `Checkout-IOS` **1.0.10** from checkout-react-native 1.0.9, with CocoaPods from Tap's spec repo (see [iOS: CocoaPods](#ios-cocoapods-default)) or with [Swift Package Manager](#ios-swift-package-manager). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. | `com.github.Tap-Payments:Checkout-Android:1.0.9` (JitPack) |
 | Minimum OS | iOS 15.0 (Checkout-IOS); React Native 0.80 and later already use 15.1 | API 24 (Android 7.0) |
 | Xcode | 15 or later for Checkout-IOS, with CocoaPods or [Swift Package Manager](#ios-swift-package-manager); your React Native version may need a newer one | |
-| Tested with | React Native 0.80.3, 0.82.1, 0.84.1, 0.88.2 and 0.89.0 and Expo SDK 54, 57 and 58, with CocoaPods and with `CHECKOUT_IOS_SPM=1`, alone and together with the other Tap packages, on Xcode 27.1; run on the iOS 27.0 and 18.5 simulators. Details: https://claude.ai/artifact/Fr32bT5n1YCAPxnx5rz7sx | |
 
 ## How it works
 
@@ -71,22 +73,7 @@ cd ios && pod install --repo-update
 With these lines the pod takes `Checkout-IOS` 1.0.10. Without them it takes 1.0.7, the last version on trunk. Open the generated `.xcworkspace`, not the `.xcodeproj`.
 
 > [!TIP]
-> Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, raise them in the `post_install` hook of your Podfile:
->
-> ```ruby
-> post_install do |installer|
->   react_native_post_install(installer, config[:reactNativePath])
->
->   installer.pods_project.targets.each do |target|
->     target.build_configurations.each do |config|
->       current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
->       if current && Gem::Version.new(current) < Gem::Version.new(min_ios_version_supported)
->         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
->       end
->     end
->   end
-> end
-> ```
+> Some transitive pods of `Checkout-IOS` declare a deployment target below what current Xcode accepts. If the build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error, see [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md).
 
 ### iOS: Swift Package Manager
 
@@ -108,27 +95,10 @@ The wrapper's podspec then uses React Native's `spm_dependency` to add the `Chec
 - Requires Xcode 15 or later (the package uses `swift-tools-version` 5.9).
 
 > [!IMPORTANT]
-> Use one route for all of Tap's React Native packages in the app. `card-react-native`, `checkout-react-native` and `@tap-payments/apple-pay-rn` share iOS libraries: all three use `TapCardVlidatorKit-iOS`, and Card-iOS and Checkout-IOS also share `TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`.
->
-> - **All on CocoaPods** (the default): nothing to set.
-> - **All on Swift Package Manager:** set `CARD_IOS_SPM`, `CHECKOUT_IOS_SPM` and `APPLE_PAY_IOS_SPM` for the packages the app uses (Expo: `"ios": { "spm": true }` on each plugin). Each package ships `ios/tap_spm.rb`, which then links the shared Swift packages once, from one of the pods, after your Podfile's `post_install`. Works with static libraries (React Native's default), `USE_FRAMEWORKS=static` and `USE_FRAMEWORKS=dynamic`; with dynamic frameworks the other Tap pods link the framework that holds the shared packages.
-> - **A mix** puts the shared libraries in the app twice; `pod install` warns with a `[Tap]` line.
+> Use one route, CocoaPods or Swift Package Manager, for all of Tap's React Native packages in the app. See [Using more than one Tap package](MULTIPLE_TAP_SDKS.md).
 
 > [!NOTE]
-> **Xcode 27 with React Native before 0.84.** React Native's own `fmt` pod doesn't compile in C++20
-> with Xcode 27 ("call to consteval function fmt::basic_format_string … is not a constant
-> expression"), with or without Tap's packages (seen on 0.80 and 0.82). Build it as C++17 in
-> your Podfile's `post_install`, after `react_native_post_install(...)`:
->
-> ```ruby
-> installer.pods_project.targets.each do |target|
->   next unless target.name == 'fmt'
->   target.build_configurations.each { |c| c.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17' }
-> end
-> ```
->
-> React Native 0.84 and later use prebuilt dependencies by default, so there is no `fmt` pod to fix.
-> The snippet changes nothing where there is none.
+> With Xcode 27, React Native before 0.84 needs one Podfile setting: see [Xcode 27 with React Native before 0.84](XCODE_27.md).
 
 ### Android
 
@@ -448,7 +418,7 @@ runs the library's Jest tests and the example app's. The UI tests against the Ta
 
 | Problem | Fix |
 |---|---|
-| iOS build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error | Add the `post_install` hook from [Installation](#ios-cocoapods-default). |
+| iOS build fails with an `IPHONEOS_DEPLOYMENT_TARGET` error | Add the `post_install` hook from [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md). |
 | SPM: Xcode can't resolve `Checkout-IOS` or the package fails to build | Use Xcode 15 or later, and run `pod install` again with `CHECKOUT_IOS_SPM=1` set. |
 | `Checkout-IOS` still comes from CocoaPods (or SPM) after switching | `CHECKOUT_IOS_SPM` is read on every `pod install`; set it in the Podfile and run `pod install` again. |
 | Android: `Could not find com.github.Tap-Payments:Checkout-Android` | Add `maven { url 'https://jitpack.io' }` to your repositories and make sure JitPack is reachable from your network. |
